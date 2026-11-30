@@ -1,0 +1,4 @@
+bash build.sh
+if [ "$GIT_BRANCH" = "origin/master" ]; then
+  bash deploy.sh
+fi

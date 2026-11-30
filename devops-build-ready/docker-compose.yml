@@ -1,0 +1,8 @@
+name: devops-build
+services:
+  app:
+    image: ${IMAGE:?IMAGE is not set}
+    container_name: react-app
+    ports:
+      - "80:80"
+    restart: always
