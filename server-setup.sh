@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-time setup for a fresh Ubuntu 24.04 EC2 (t2.micro):
+# One-time setup for a fresh Ubuntu EC2 (t2/t3.micro):
 # swap, Docker, Jenkins (LTS) and Uptime Kuma. Run with: bash server-setup.sh
 set -e
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
@@ -12,10 +12,11 @@ if ! swapon --show | grep -q /swapfile; then
   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 fi
 
-curl -fsSL https://get.docker.com | sudo sh
+sudo -E apt-get update
+sudo -E apt-get install -y docker.io docker-compose-v2 git
+sudo systemctl enable --now docker
 sudo usermod -aG docker ubuntu
 
-sudo -E apt-get update
 sudo -E apt-get install -y fontconfig openjdk-21-jre
 sudo wget -qO /etc/apt/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null

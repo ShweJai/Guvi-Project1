@@ -1,0 +1,5 @@
+export DOCKER_USER=nithishraja1611
+bash build.sh
+if [ "$GIT_BRANCH" = "origin/master" ]; then
+  bash deploy.sh "$DOCKER_USER/prod:$BUILD_NUMBER"
+fi
